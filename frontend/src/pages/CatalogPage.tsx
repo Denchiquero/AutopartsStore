@@ -34,7 +34,7 @@ function CatalogPage() {
                 sortBy,
                 direction,
                 page,
-                size: 6,
+                size: 20,
             });
 
             setParts(data.content);
