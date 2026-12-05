@@ -42,7 +42,7 @@ function Header() {
                 </Link>
 
                 <Link to="/vin">
-                    Подбор по VIN
+                    Подбор запчастей
                 </Link>
 
                 <Link to="/cart">

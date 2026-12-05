@@ -5,10 +5,6 @@ import {
 } from "react";
 
 import {
-    useNavigate
-} from "react-router-dom";
-
-import {
     getProfile,
     updateProfile
 } from "../api/profileApi";
@@ -19,12 +15,7 @@ import {
 
 function ProfilePage() {
 
-    const navigate = useNavigate();
-
-    const {
-        user,
-        logout
-    } = useAuth();
+    const { refreshUser } = useAuth();
 
     const [name, setName] =
         useState("");
@@ -86,24 +77,7 @@ function ProfilePage() {
                 email
             });
 
-            /*
-             * Сейчас JWT использует email
-             * как subject.
-             *
-             * Если email изменился,
-             * старый JWT больше не подходит.
-             */
-            if (
-                user &&
-                email !== user.email
-            ) {
-
-                logout();
-
-                navigate("/login");
-
-                return;
-            }
+            await refreshUser();
 
             setMessage(
                 "Профиль сохранён"

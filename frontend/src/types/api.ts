@@ -13,6 +13,8 @@ export interface Part {
     name: string;
     sku: string;
     article: string;
+    barcode?: string | null;
+    fapiManufacturerId?: number | null;
     description: string;
     price: number;
 
@@ -168,6 +170,8 @@ export interface PartRequest {
     name: string;
     sku: string;
     article: string;
+    barcode?: string | null;
+    fapiManufacturerId?: number | null;
     description: string;
     price: number;
     manufacturerId: number;

@@ -105,6 +105,45 @@ class SecurityIntegrationTest {
     }
 
     @Test
+    void tokenKeepsOriginalIdentityWhenEmailIsReused() throws Exception {
+        Long originalId = jwtService.extractUserId(userToken);
+        AppUser original = appUserRepository.findById(originalId).orElseThrow();
+        String oldEmail = original.getEmail();
+        String newEmail = "changed-" + UUID.randomUUID() + "@test.ru";
+
+        mockMvc.perform(put("/api/profile")
+                        .header("Authorization", "Bearer " + userToken)
+                        .contentType("application/json")
+                        .content("{\"name\":\"Updated User\",\"phone\":\"+79999999999\",\"email\":\"" + newEmail + "\"}"))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/auth/register")
+                        .contentType("application/json")
+                        .content("{\"name\":\"Replacement\",\"phone\":\"+79999999998\",\"email\":\""
+                                + oldEmail + "\",\"password\":\"Test-password-123\"}"))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + userToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.userId").value(originalId))
+                .andExpect(jsonPath("$.email").value(newEmail));
+    }
+
+    @Test
+    void deletedAccountTokenCannotAuthenticateReplacement() throws Exception {
+        AppUser original = appUserRepository.findById(jwtService.extractUserId(userToken)).orElseThrow();
+        appUserRepository.delete(original);
+        AppUser replacement = new AppUser();
+        replacement.setEmail(original.getEmail());
+        replacement.setPasswordHash("test");
+        replacement.setRole(UserRole.USER);
+        appUserRepository.save(replacement);
+
+        mockMvc.perform(get("/api/auth/me").header("Authorization", "Bearer " + userToken))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void profile_shouldRequireAuthentication()
             throws Exception {
 

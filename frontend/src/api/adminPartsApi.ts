@@ -40,3 +40,14 @@ export async function deletePart(
         `/parts/${id}`
     );
 }
+export interface BarcodeCandidate {
+    manufacturer: string;
+    fapiManufacturerId: number;
+    article: string;
+    description: string;
+}
+
+export async function resolveBarcode(code: string): Promise<BarcodeCandidate[]> {
+    const response = await api.get<BarcodeCandidate[]>("/admin/barcodes/resolve", { params: { code } });
+    return response.data;
+}

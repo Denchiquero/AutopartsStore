@@ -104,6 +104,11 @@ public class SecurityConfig {
                         .permitAll()
 
                         .requestMatchers(
+                                "/api/admin/barcodes/**"
+                        )
+                        .hasRole("ADMIN")
+
+                        .requestMatchers(
                                 "/api/inventory/**"
                         )
                         .hasRole("ADMIN")

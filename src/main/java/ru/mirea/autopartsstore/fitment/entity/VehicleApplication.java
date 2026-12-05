@@ -18,6 +18,10 @@ public class VehicleApplication {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Link to a real vehicle modification returned by FAPI. Null for existing manually added vehicles.
+    @Column(name = "fapi_modification_id")
+    private Long fapiModificationId;
+
     @Column(nullable = false, length = 100)
     private String make;
 

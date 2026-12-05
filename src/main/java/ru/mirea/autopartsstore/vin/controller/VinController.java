@@ -25,7 +25,7 @@ public class VinController {
 
     @Operation(
             summary = "Декодировать VIN",
-            description = "Определяет характеристики автомобиля и ищет соответствующую конфигурацию в базе"
+            description = "Использует FAPI или помеченную демонстрационную запись VIN"
     )
     @GetMapping("/{vin}")
     public VinResponse decode(

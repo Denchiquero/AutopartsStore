@@ -36,7 +36,7 @@ public class JwtService {
                 new Date(now.getTime() + expiration);
 
         return Jwts.builder()
-                .subject(user.getEmail())
+                .subject(user.getId().toString())
                 .claim(
                         "role",
                         user.getRole().name()
@@ -51,9 +51,13 @@ public class JwtService {
                 .compact();
     }
 
-    public String extractEmail(String token) {
-        return extractClaims(token)
-                .getSubject();
+    public Long extractUserId(String token) {
+        String subject = extractClaims(token).getSubject();
+        // Reject legacy email subjects instead of binding them to a new account.
+        if (subject == null || !subject.matches("[1-9][0-9]*")) {
+            throw new IllegalArgumentException("Invalid token subject");
+        }
+        return Long.valueOf(subject);
     }
 
     public boolean isTokenValid(
@@ -63,11 +67,10 @@ public class JwtService {
 
         Claims claims = extractClaims(token);
 
-        String email = claims.getSubject();
-
-        return email.equalsIgnoreCase(
-                user.getEmail()
-        ) && claims.getExpiration()
+        return user.getId() != null
+                && user.getId().toString().equals(claims.getSubject())
+                && claims.getExpiration() != null
+                && claims.getExpiration()
                 .after(new Date());
     }
 

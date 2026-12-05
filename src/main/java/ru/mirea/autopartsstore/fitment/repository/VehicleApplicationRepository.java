@@ -6,9 +6,12 @@ import org.springframework.data.repository.query.Param;
 import ru.mirea.autopartsstore.fitment.entity.VehicleApplication;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface VehicleApplicationRepository
         extends JpaRepository<VehicleApplication, Long> {
+    Optional<VehicleApplication> findByFapiModificationId(Long modificationId);
+
     @Query("""
         SELECT v
         FROM VehicleApplication v

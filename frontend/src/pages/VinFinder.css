@@ -1,0 +1,31 @@
+.finder-page { max-width: 1080px; margin: 0 auto; }
+.finder-lead { color: #555; line-height: 1.6; max-width: 800px; }
+.finder-form { background: white; border-radius: 14px; padding: 28px; display: grid; gap: 12px; box-shadow: 0 2px 14px #0000000a; margin: 24px 0; }
+.finder-form label { font-weight: 600; }
+.finder-form input { width: 100%; padding: 14px; border: 1px solid #bbb; border-radius: 8px; font: inherit; }
+.finder-form button { justify-self: start; margin-top: 6px; padding: 13px 24px; background: #202020; color: white; border: 0; border-radius: 8px; font: inherit; cursor: pointer; }
+.finder-form button:disabled, .finder-modifications button:disabled { opacity: .55; cursor: progress; }
+.finder-error { color: #a00018; background: #fff0f0; padding: 14px; border-radius: 8px; }
+.finder-result { background: white; border-radius: 14px; padding: 24px; margin: 24px 0; }
+.finder-modifications { display: grid; gap: 9px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.finder-modifications button { background: #f1f5f8; text-align: left; padding: 14px; border-radius: 8px; border: 1px solid #c5d3dd; cursor: pointer; }
+.finder-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.finder-item { border: 1px solid #e0e0e0; padding: 17px; border-radius: 9px; display: flex; flex-direction: column; }
+.finder-item h3 { margin: 8px 0; overflow-wrap: anywhere; }
+.finder-item p { color: #555; }
+.finder-label { font-size: 12px; color: #666; }
+.finder-links { margin-top: auto; display: grid; gap: 8px; padding-top: 12px; }
+.finder-links a { color: #1160a3; text-decoration: underline; }
+.finder-links .finder-local { font-weight: bold; color: #197647; }
+.finder-note { margin: 25px 0; font-size: 13px; line-height: 1.6; color: #666; }
+@media (max-width: 600px) { .finder-form, .finder-result { padding: 16px; } .finder-form button { width: 100%; } }
+
+.finder-photo { border: 1px dashed #b9c8d4; border-radius: 10px; padding: 18px; background: white; display: grid; gap: 11px; margin: 22px 0; }
+.finder-photo label { font-weight: 600; }
+.finder-photo small { color: #666; }
+.finder-recognized { color: #156944; }
+
+.finder-item .finder-price { font-size: 22px; font-weight: 700; color: #172b4d; margin: 8px 0; }
+.finder-stock { color: #17754d !important; font-weight: 600; }
+.finder-out-of-stock { color: #955e10 !important; }
+.finder-local { display: inline-block; background: #eaf6ed; padding: 11px 13px; border-radius: 6px; }

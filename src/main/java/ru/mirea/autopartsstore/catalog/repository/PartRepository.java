@@ -44,6 +44,12 @@ public interface PartRepository extends JpaRepository<Part, Long> {
             Pageable pageable
     );
 
+    List<Part> findByArticleIgnoreCase(String article);
+
+    @Query(value = "SELECT p FROM Part p JOIN FETCH p.manufacturer ORDER BY p.id",
+           countQuery = "SELECT COUNT(p) FROM Part p")
+    Page<Part> findAllWithManufacturer(Pageable pageable);
+
     boolean existsByManufacturer_Id(Long manufacturerId);
 
     boolean existsByCategory_Id(Long categoryId);

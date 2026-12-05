@@ -25,6 +25,11 @@ public record CreatePartRequest(
         @Schema(example = "MANN-W712")
         String article,
 
+        @Size(max = 14)
+        String barcode,
+
+        Long fapiManufacturerId,
+
         @Size(max = 1000)
         @Schema(example = "W712/95")
         String description,

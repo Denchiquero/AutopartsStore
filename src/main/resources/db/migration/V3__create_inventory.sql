@@ -1,13 +1,13 @@
 CREATE TABLE stock (
-                       part_id BIGINT PRIMARY KEY,
-                       quantity INTEGER NOT NULL DEFAULT 0,
+    part_id BIGINT PRIMARY KEY,
+    quantity INTEGER NOT NULL DEFAULT 0,
 
-                       CONSTRAINT fk_stock_part
-                           FOREIGN KEY (part_id)
-                               REFERENCES part(id),
+    CONSTRAINT fk_stock_part
+        FOREIGN KEY (part_id)
+            REFERENCES part(id),
 
-                       CONSTRAINT chk_stock_quantity
-                           CHECK (quantity >= 0)
+    CONSTRAINT chk_stock_quantity
+        CHECK (quantity >= 0)
 );
 
 

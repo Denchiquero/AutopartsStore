@@ -37,11 +37,18 @@ function CatalogPage() {
                 size: 20,
             });
 
+            // A misconfigured proxy can return HTML with HTTP 200, which
+            // Axios would treat as a successful response without `content`.
+            if (!data || !Array.isArray(data.content)) {
+                throw new Error("Некорректный ответ /api/parts: ожидается JSON с массивом content");
+            }
             setParts(data.content);
-            setTotalPages(data.totalPages);
+            setTotalPages(Number(data.totalPages) || 0);
         } catch (error) {
-            console.error(error);
-            setError("Не удалось загрузить каталог");
+            console.error("Ошибка загрузки каталога:", error);
+            setParts([]);
+            setTotalPages(0);
+            setError("Не удалось загрузить каталог. Проверьте Spring Boot и запрос /api/parts.");
         } finally {
             setLoading(false);
         }

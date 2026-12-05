@@ -28,6 +28,14 @@ public class Part {
     @Column(nullable = false, length = 100)
     private String article;
 
+    /** Factory GTIN/EAN, not the manufacturer's article number. */
+    @Column(length = 14)
+    private String barcode;
+
+    /** FAPI's stable manufacturer id, assigned by barcode resolution. */
+    @Column(name = "fapi_manufacturer_id")
+    private Long fapiManufacturerId;
+
     @Column(length = 1000)
     private String description;
 

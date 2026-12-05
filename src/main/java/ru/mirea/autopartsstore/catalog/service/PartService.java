@@ -189,6 +189,8 @@ public class PartService {
         part.setName(request.name());
         part.setSku(request.sku());
         part.setArticle(request.article());
+        part.setBarcode(request.barcode() == null || request.barcode().isBlank() ? null : request.barcode().strip());
+        part.setFapiManufacturerId(request.fapiManufacturerId());
         part.setDescription(request.description());
         part.setPrice(request.price());
 
@@ -224,6 +226,8 @@ public class PartService {
                 part.getName(),
                 part.getSku(),
                 part.getArticle(),
+                part.getBarcode(),
+                part.getFapiManufacturerId(),
                 part.getDescription(),
                 part.getPrice(),
 
@@ -305,6 +309,8 @@ public class PartService {
         part.setName(request.name());
         part.setSku(request.sku());
         part.setArticle(request.article());
+        part.setBarcode(request.barcode() == null || request.barcode().isBlank() ? null : request.barcode().strip());
+        part.setFapiManufacturerId(request.fapiManufacturerId());
         part.setDescription(request.description());
         part.setPrice(request.price());
         part.setManufacturer(manufacturer);

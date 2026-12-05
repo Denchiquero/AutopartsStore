@@ -24,6 +24,7 @@ interface AuthContextType {
     ) => Promise<void>;
 
     logout: () => void;
+    refreshUser: () => Promise<void>;
 }
 
 const AuthContext =
@@ -89,6 +90,10 @@ export function AuthProvider({
         });
     }
 
+    async function refreshUser() {
+        setUser(await getCurrentUser());
+    }
+
     function logout() {
 
         localStorage.removeItem("token");
@@ -102,7 +107,8 @@ export function AuthProvider({
                 user,
                 loading,
                 login,
-                logout
+                logout,
+                refreshUser
             }}
         >
             {children}

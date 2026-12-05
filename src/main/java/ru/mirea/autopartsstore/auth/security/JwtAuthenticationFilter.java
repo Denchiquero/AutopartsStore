@@ -58,8 +58,8 @@ public class JwtAuthenticationFilter
 
         try {
 
-            String email =
-                    jwtService.extractEmail(token);
+            Long userId =
+                    jwtService.extractUserId(token);
 
             if (SecurityContextHolder
                     .getContext()
@@ -67,7 +67,7 @@ public class JwtAuthenticationFilter
 
                 AppUser user =
                         appUserRepository
-                                .findByEmailIgnoreCase(email)
+                                .findById(userId)
                                 .orElse(null);
 
                 if (user != null

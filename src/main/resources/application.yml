@@ -17,6 +17,10 @@ spring:
 
   flyway:
     enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
 
 jwt:
   secret: ${JWT_SECRET}
@@ -34,3 +38,23 @@ springdoc:
     tags-sorter: alpha
     doc-expansion: none
     display-request-duration: true
+# Unified catalogue service: website and Telegram use the same Java backend.
+fapi:
+  key: ${FAPI_KEY:}
+telegram:
+  token: ${TELEGRAM_BOT_TOKEN:}
+
+ocr:
+  python: ${OCR_PYTHON:python3}
+  script: ${OCR_SCRIPT:ocr/paddle_vin_worker.py}
+  model-root: ${OCR_MODEL_ROOT:}
+
+store:
+  public-url: ${STORE_PUBLIC_URL:}
+
+# Educational fixtures are opt-in and clearly marked in responses.
+vin:
+  demo-enabled: ${VIN_DEMO_ENABLED:true}
+
+finder:
+  demo-enabled: ${FINDER_DEMO_ENABLED:true}
