@@ -26,17 +26,29 @@ CYRILLIC_TO_LATIN = str.maketrans("АВСЕНКМРТУХ", "ABCEHKMPTYX")
 def extract_vin(text):
     if not text:
         return None
+
     normalized = str(text).upper().translate(CYRILLIC_TO_LATIN)
+
     match = VIN.search(normalized)
     if match:
         return match.group(0)
 
-    # OCR may put spaces or punctuation within the VIN, e.g. VIN: YV1 CM7 ...
-    # Avoid concatenating the entire document: restrict this to a single OCR text line.
     cleaned = re.sub(r"[^A-Z0-9]", "", normalized)
+
     if cleaned.startswith("VIN"):
         cleaned = cleaned[3:]
-    return cleaned if VIN.fullmatch(cleaned) else None
+
+    if VIN.fullmatch(cleaned):
+        return cleaned
+
+    # Удаляем одинаковые граничные символы маркировки
+    if len(cleaned) == 19:
+        candidate = cleaned[1:-1]
+
+        if VIN.fullmatch(candidate):
+            return candidate
+
+    return None
 
 
 def build_ocr():
