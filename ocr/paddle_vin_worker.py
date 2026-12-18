@@ -94,21 +94,22 @@ def recognize(ocr, image_path):
             return found
     return None
 
-
 def serve(ocr):
-    sys.stdout.write("READY\n")
-    sys.stdout.flush()
+    print("READY", flush=True)
+
     for raw in sys.stdin:
         path = raw.rstrip("\r\n")
+
         try:
             found = recognize(ocr, path)
-            sys.stdout.write("VIN\t" + found + "\n" if found else "ERR\tVIN не обнаружен на фотографии\n")
-        except Exception as error:
-            # Do not include paths or document contents in server logs / protocol.
-            sys.stderr.write(f"PaddleOCR inference: {type(error).__name__}\n")
-            sys.stdout.write("ERR\tОшибка распознавания изображения\n")
-        sys.stdout.flush()
 
+            if found:
+                print("VIN\t" + found, flush=True)
+            else:
+                print("ERR\tVIN не обнаружен на фотографии", flush=True)
+
+        except Exception:
+            print("ERR\tОшибка распознавания изображения", flush=True)
 
 def main():
     if len(sys.argv) != 2:
